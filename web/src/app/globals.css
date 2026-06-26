@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #06080f;
+  --bg-elevated: #0c1019;
+  --bg-card: rgba(14, 18, 28, 0.85);
+  --bg-card-hover: rgba(18, 24, 38, 0.95);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-accent: rgba(0, 220, 168, 0.25);
+  --mint: #00dca8;
+  --mint-dim: rgba(0, 220, 168, 0.12);
+  --mint-glow: rgba(0, 220, 168, 0.35);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --red: #ff4d6a;
+  --red-dim: rgba(255, 77, 106, 0.12);
+  --blue: #5b8def;
+  --purple: #a78bfa;
+  --orange: #fb923c;
+}
+
+@theme inline {
+  --color-bg-base: var(--bg-base);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-mint: var(--mint);
+  --color-mint-dim: var(--mint-dim);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(0, 220, 168, 0.25);
+  color: white;
+}
+
+/* Dashboard grid background */
+.dashboard-bg {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 220, 168, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(91, 141, 239, 0.05), transparent);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+}
+
+.glass-card-hover {
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.glass-card-hover:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 1px rgba(0, 220, 168, 0.05);
+}
+
+.mint-glow {
+  box-shadow: 0 0 40px rgba(0, 220, 168, 0.08);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+
+.sidebar-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sidebar-link.active {
+  color: var(--mint);
+  background: var(--mint-dim);
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.badge-buy {
+  background: var(--mint-dim);
+  color: var(--mint);
+  border: 1px solid rgba(0, 220, 168, 0.2);
+}
+
+.badge-sell {
+  background: var(--red-dim);
+  color: var(--red);
+  border: 1px solid rgba(255, 77, 106, 0.2);
+}
+
+.badge-hold {
+  background: rgba(100, 116, 139, 0.15);
+  color: var(--text-secondary);
+  border: 1px solid rgba(100, 116, 139, 0.2);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.recharts-default-tooltip {
+  border-radius: 10px !important;
+}

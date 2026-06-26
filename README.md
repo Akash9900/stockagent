@@ -40,8 +40,21 @@ stockagent/
 ├── bbs.py           # Bulletin board (agents share tips)
 ├── events.py        # Interest rate + news event generator
 ├── config.py        # Settings (agents, days, stocks, API key)
-└── requirements.txt
+├── requirements.txt
+└── web/             # Interactive demo website (Next.js)
 ```
+
+## Interactive Website
+
+Explore StockAgent without running Python:
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) to step through a live demo — watch agents trade, see market events, read forum tips, and compare net worths.
 
 ## Customization
 
